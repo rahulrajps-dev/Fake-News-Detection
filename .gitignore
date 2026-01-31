@@ -3,6 +3,10 @@
 __pycache__/
 
 # Virtual environment
+
+venv/
+djvenv/
+
 env/
 
 # Django
