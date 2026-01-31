@@ -1,0 +1,13 @@
+# Python
+*.pyc
+__pycache__/
+
+# Virtual environment
+venv/
+djvenv/
+env/
+
+# Django
+*.sqlite3
+*.log
+/staticfiles/
