@@ -13,3 +13,6 @@ env/
 *.sqlite3
 *.log
 /staticfiles/
+
+*.h5/
+
