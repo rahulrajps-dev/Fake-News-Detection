@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fake News Detector{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #F3F4F6; margin: 0; padding: 0; }
+        .navbar { background: #2C3E50; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar .logo { color: white; font-size: 24px; font-weight: bold; text-decoration: none; }
+        .nav-links { list-style: none; display: flex; margin: 0; padding: 0; }
+        .nav-links li { margin-left: 20px; }
+        .nav-links a { text-decoration: none; color: white; font-size: 16px; padding: 10px 15px; }
+        .content { padding: 20px; max-width: 900px; margin: auto; }
+        .active {
+            background-color:rgb(235, 90, 12);
+            border-radius: 5px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- Navbar (Global) -->
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo">Fake News Detector</a>
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}" class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">Home</a></li>
+            <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+            <li><a href="#" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+            <li><a href="{% url 'predict' %}" class="detect {% if request.resolver_match.url_name == 'predict' %}active{% endif %}">Detect</a></li>
+            <li><a href="{% url 'review' %}" class="{% if request.resolver_match.url_name == 'review' %}active{% endif %}">Feedback</a></li>
+            <li><a href="{% url 'land' %}" class="{% if request.resolver_match.url_name == 'land' %}active{% endif %}">Logout</a></li>
+        </ul>
+    </nav>
+    
+
+    <!-- Dynamic Content Section -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>

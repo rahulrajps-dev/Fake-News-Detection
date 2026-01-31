@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Fake News Detector{% endblock %}
+
+{% block content %}
+    <div style="max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1);">
+        <h2>Contact Us</h2>
+        <p>If you have any inquiries, need support, or want to report an issue, feel free to reach out to us!</p>
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding: 10px; border-radius: 5px; margin-bottom: 10px;
+                            {% if message.tags == 'success' %}background: #d4edda; color: #155724;{% elif message.tags == 'error' %}background: #f8d7da; color: #721c24;{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Contact Form -->
+        <form method="post">
+            {% csrf_token %}
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" required style="width: 100%; padding: 10px; margin-bottom: 10px;">
+
+            <label for="email">Your Email:</label>
+            <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; margin-bottom: 10px;">
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" required style="width: 100%; padding: 10px;"></textarea>
+
+            <button type="submit" style="background: #2C3E50; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-top: 10px;">Send Message</button>
+        </form>
+
+        <!-- Contact Details -->
+        <h3>Contact Information</h3>
+        <p><strong>Email:</strong> support@fakenewsdetector.com</p>
+        <p><strong>Phone:</strong> +1 234 567 890</p>
+        <p><strong>Address:</strong> 123 Fake Street, News City</p>
+
+        <!-- Social Media Links -->
+        <h3>Follow Us</h3>
+        <p>
+            <a href="#" style="text-decoration: none; margin-right: 10px;">Twitter</a>
+            <a href="#" style="text-decoration: none; margin-right: 10px;">Facebook</a>
+            <a href="#" style="text-decoration: none;">LinkedIn</a>
+        </p>
+
+        <!-- FAQ Section -->
+        <h3>Frequently Asked Questions (FAQ)</h3>
+        <details>
+            <summary><strong>How does the Fake News Detector work?</strong></summary>
+            <p>Our system uses machine learning to analyze news articles and determine their credibility.</p>
+        </details>
+        <details>
+            <summary><strong>Can I report a fake news article?</strong></summary>
+            <p>Yes! Use the contact form above to send us details about the article.</p>
+        </details>
+        <details>
+            <summary><strong>Is my data safe?</strong></summary>
+            <p>We do not store personal data without consent. All messages are confidential.</p>
+        </details>
+    </div>
+{% endblock %}

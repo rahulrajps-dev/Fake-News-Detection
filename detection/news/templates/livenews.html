@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live News</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .news-card { border: 1px solid #ddd; padding: 15px; margin: 10px 0; }
+        img { width: 100%; max-width: 400px; }
+    </style>
+</head>
+<body>
+    <h1>Live News</h1>
+    {% for article in news_articles %}
+        <div class="news-card">
+            <h2>{{ article.title }}</h2>
+            {% if article.urlToImage %}
+                <img src="{{ article.urlToImage }}" alt="News Image">
+            {% endif %}
+            <p>{{ article.description }}</p>
+            <p><strong>Source:</strong> {{ article.source.name }}</p>
+            <a href="{{ article.url }}" target="_blank">Read more</a>
+        </div>
+    {% empty %}
+        <p>No news available at the moment.</p>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Latest News</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .news-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .news-card {
+            background-color: #fff;
+            border-left: 5px solid #4CAF50;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            position: relative;
+        }
+        .news-title {
+            font-size: 20px;
+            font-weight: normal; /* Title in normal text */
+            margin-bottom: 8px;
+        }
+        .news-content {
+            font-weight: bold; /* Bold text for content */
+            color: #333;
+            line-height: 1.6;
+        }
+        .news-preview {
+            display: block;  /* Show preview by default */
+        }
+        .full-content {
+            display: none;  /* Initially hidden */
+        }
+        .see-more {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Latest News</h1>
+
+    <div class="news-container">
+        {% for i in news_articles %}
+        <div class="news-card">
+            <div class="news-title">{{ i.title }}</div>
+
+            <!-- Preview Content -->
+            <div class="news-content news-preview">
+                {{ i.content|slice:":100" }}...
+            </div>
+
+            <!-- Full Content -->
+            <div class="news-content full-content">
+                {{ i.content }}
+            </div>
+
+            <!-- "See More" Button -->
+            {% if i.content|length > 100 %}
+            <a href="#" class="see-more" onclick="toggleContent(this); return false;">
+                See More
+            </a>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p class="empty-message">No recent news articles available.</p>
+        {% endfor %}
+    </div>
+
+    <script>
+        function toggleContent(button) {
+            const preview = button.parentElement.querySelector('.news-preview');
+            const fullContent = button.parentElement.querySelector('.full-content');
+
+            if (fullContent.style.display === 'none' || fullContent.style.display === '') {
+                fullContent.style.display = 'block';  // Show full content
+                preview.style.display = 'none';       // Hide preview
+                button.innerText = 'See Less';
+            } else {
+                fullContent.style.display = 'none';   // Hide full content
+                preview.style.display = 'block';      // Show preview
+                button.innerText = 'See More';
+            }
+        }
+    </script>
+</body>
+</html>

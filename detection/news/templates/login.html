@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    
+    <!-- Load Static CSS -->
+    <link rel="stylesheet" href="{% static 'css/style2.css' %}">
+
+    <!-- Remix Icon CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        {% if messages %}
+            <div class="messages" style="text-align: center; color: rgb(227, 227, 227); margin-bottom: 15px;">
+                {% for message in messages %}
+                    <p class="message {{ message.tags }}" style="margin: 0;">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <h2>Login</h2>
+        <form action="{% url 'login' %}" method="POST">
+            {% csrf_token %}
+            
+            <div class="input">
+                <input type="text" name="username" placeholder="Username">  <!-- ✅ Add name="username" -->
+                <i class="ri-user-line"></i>
+            </div>
+        
+            <div class="input">
+                <input type="password" name="password" placeholder="Password">  <!-- ✅ Add name="password" -->
+                <i class="ri-lock-line"></i>
+            </div>
+        
+            <button type="submit">Submit</button>
+        </form>
+        <div style="margin-top: 15px; text-align: center; color: #fff; font-family: 'Montserrat', sans-serif;">
+            Don't have an account? <a href="/signup" style="color:rgb(23, 202, 233); text-decoration: none; font-weight: bold;">Sign up here</a>
+        </div>
+    </div>
+    
+    <!-- Load Static JavaScript (if needed) -->
+    <script src="{% static 'js/signup.js' %}"></script>
+</body>
+</html>

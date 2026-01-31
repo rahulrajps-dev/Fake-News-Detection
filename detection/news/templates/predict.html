@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-size: 1.5rem;
+            background-color: #222222;
+            color: #fff;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #11998e, #38ef7d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .note {
+            font-size: 1rem;
+            color: #9b9b9b;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form__group {
+            position: relative;
+            margin-top: 10px;
+            width: 80%;
+        }
+
+        .form__field {
+            font-family: inherit;
+            width: 100%;
+            border: 2px solid #9b9b9b;
+            outline: 0;
+            font-size: 1.3rem;
+            color: #fff;
+            padding: 15px;
+            height: 180px;
+            background: #2c2f33;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease-in-out;
+            resize: none;
+        }
+
+        .form__field:focus {
+            border-color: transparent;
+            outline: none;
+            border-image: linear-gradient(to right, #11998e, #38ef7d);
+            border-image-slice: 1;
+            box-shadow: 0 0 15px rgba(17, 153, 142, 0.8);
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(to right, #11998e, #38ef7d);
+            border: none;
+            color: #fff;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            display: none;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            width: 80%;
+            text-align: center;
+            font-weight: bold;
+            border: 2px solid #11998e;
+        }
+
+        .fake-news {
+            background-color: #ff4d4d;
+            color: #fff;
+            animation: glowRed 3s ease-in-out forwards;
+        }
+
+        .real-news {
+            background-color: #38ef7d;
+            color: #222;
+            animation: glowGreen 3s ease-in-out forwards;
+        }
+
+        @keyframes glowGreen {
+            0% { box-shadow: 0 0 15px rgba(56, 239, 125, 0.8); }
+            100% { box-shadow: 0 0 0 rgba(56, 239, 125, 0); }
+        }
+
+        @keyframes glowRed {
+            0% { box-shadow: 0 0 15px rgba(255, 77, 77, 0.8); }
+            100% { box-shadow: 0 0 0 rgba(255, 77, 77, 0); }
+        }
+
+        .loading {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .spinner {
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid #38ef7d;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script>
+        window.onload = function() {
+            function showLoading(event) {
+                event.preventDefault();
+
+                const loadingElement = document.getElementById('loading');
+                const resultElement = document.getElementById('result');
+
+                if (loadingElement) {
+                    loadingElement.style.display = 'block';
+                }
+
+                if (resultElement) {
+                    resultElement.style.display = 'none';
+                }
+
+                setTimeout(() => {
+                    event.target.submit();  
+                }, 1000);
+            }
+
+            document.querySelector('form').onsubmit = showLoading;
+        };
+    </script>
+</head>
+<body>
+    <h1>Fake News Detector</h1>
+    <div class="note">📝 Please provide articles rather than just headlines to get maximum accuracy.</div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form__group">
+            <textarea class="form__field" placeholder="Enter your article here..." name="news_text" id="news_text" required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Check</button>
+    </form>
+
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    {% if result %}
+    <div id="result" class="result {% if result == '❌ Fake News' %}fake-news{% else %}real-news{% endif %}">
+        🔍 Result: {{ result }}
+    </div>
+
+    <div class="correct-label-section">
+        <p>Was this prediction correct?</p>
+
+        <button type="button" class="report-btn" onclick="showCorrectLabel()">No</button>
+        <button type="button" class="report-btn" onclick="showThankYou()">Yes</button>
+        <p id="thank-you-message" style="display: none; color: #38ef7d; font-weight: bold; margin-top: 10px;">
+            ✅ Thank you for your feedback!
+        </p>
+
+        <div id="correct-label-form" style="margin-top: 15px;">
+            <form method="post" action="{% url 'report' %}">
+                {% csrf_token %}
+                <input type="text" name="misclassified_text" value="{{ news_text }}">
+                
+                <label for="actual_label">Select the correct label:</label>
+                <select name="actual_label" required>
+                    <option value="✅ Real News">✅ Real News</option>
+                    <option value="❌ Fake News">❌ Fake News</option>
+                </select>
+
+                <button type="submit" class="report-btn">Report Misclassified</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+
+        function showCorrectLabel() {
+            document.getElementById('correct-label-form').style.display = 'block';
+        }
+        function showThankYou() {
+            document.getElementById('thank-you-message').style.display = 'block';
+        }
+    </script>
+{% endif %}
+
+
+</body>
+</html>

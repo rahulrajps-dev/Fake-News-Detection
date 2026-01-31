@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+<h2 class="feedback-title">💬 Feedback</h2>
+
+<!-- Feedback Form -->
+<div class="feedback-form-container">
+    <form method="post" class="feedback-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <textarea class="form-field" placeholder="Write your review here..." name="review"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+</div>
+
+<hr class="divider">
+
+<!-- Display Recent Reviews -->
+<h3 class="recent-reviews-title">📝 Recent Reviews</h3>
+<div class="reviews-container">
+    {% for feedback in feedbacks %}
+        <div class="review-card">
+            <p class="review-date">{{ feedback.created_at|date:"d M Y H:i" }}</p>
+            <p class="review-text">“{{ feedback.review }}”</p>
+        </div>
+    {% empty %}
+        <p class="no-reviews">No reviews yet. Be the first to share your thoughts! 😊</p>
+    {% endfor %}
+</div>
+
+<!-- CSS Styles -->
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f9f9f9;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .feedback-title, .recent-reviews-title {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .feedback-form-container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        max-width: 500px;
+        margin: auto;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-field {
+        width: 100%;
+        height: 100px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        resize: none;
+    }
+
+    .submit-btn {
+        background: #ff6600;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background: #e65c00;
+    }
+
+    .divider {
+        margin: 20px auto;
+        width: 50%;
+        border: 1px solid #ddd;
+    }
+
+    .reviews-container {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .review-card {
+        background: white;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        text-align: left;
+    }
+
+    .review-date {
+        font-size: 12px;
+        color: gray;
+    }
+
+    .review-text {
+        font-size: 16px;
+        color: #444;
+        font-style: italic;
+    }
+
+    .no-reviews {
+        font-size: 16px;
+        color: #888;
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}

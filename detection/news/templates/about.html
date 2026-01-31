@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Fake News Detection System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #333;
+        }
+        p {
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>About Fake News Detection System</h1>
+        
+        <h2>Introduction</h2>
+        <p>In the digital age, the rapid spread of misinformation has become a major concern. Our Fake News Detection System is designed to combat this issue by leveraging advanced machine learning techniques to analyze and classify news articles as real or fake.</p>
+        
+        <h2>How It Works</h2>
+        <ol>
+            <li><strong>User Input:</strong> The user provides a news article, either by pasting text or uploading a file.</li>
+            <li><strong>Preprocessing:</strong> The text is cleaned by removing unnecessary elements such as special characters, extra spaces, and stopwords. Tokenization and stemming techniques are applied to process the text efficiently.</li>
+            <li><strong>Feature Extraction:</strong> The system extracts meaningful features from the text using Natural Language Processing (NLP) techniques like TF-IDF (Term Frequency-Inverse Document Frequency) or word embeddings.</li>
+            <li><strong>Model Analysis:</strong> A trained machine learning model (such as a Random Forest, Logistic Regression) analyzes the extracted features and classifies the news as either Fake or Real.</li>
+            <li><strong>Result Display:</strong> The system presents the classification result to the user along with a confidence score. Additional insights, such as key indicators of fake news, may also be displayed.</li>
+            <li><strong>Database & Feedback:</strong> The system logs analyzed articles for continuous learning and improvement. Users can provide feedback to refine the detection accuracy.</li>
+        </ol>
+        
+        <h2>Features</h2>
+        <ul>
+            
+            <li><strong>User-Friendly Interface</strong> – Simple and intuitive design for easy interaction.</li>
+            <li><strong>AI-Powered Detection</strong> – Utilizes NLP and machine learning for accurate classification.</li>
+            <li><strong>Continuous Learning</strong> – Improves over time with user feedback and new data.</li>
+        </ul>
+        
+        <h2>Conclusion</h2>
+        <p>The Fake News Detection System aims to empower users with reliable information and reduce the spread of misinformation. By using AI-driven insights, the system provides a powerful tool for verifying news authenticity in an era of digital content overload.</p>
+        
+        <p>For further details or feedback, feel free to contact us!</p>
+    </div>
+</body>
+</html>
+{% endblock %}
+

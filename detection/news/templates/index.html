@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #F3F4F6; margin: 0; padding: 0; }
+        .navbar { background: #2C3E50; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar .logo { color: white; font-size: 24px; font-weight: bold; text-decoration: none; }
+        .nav-links { list-style: none; display: flex; margin: 0; padding: 0; }
+        .nav-links li { margin-left: 20px; }
+        .nav-links a { text-decoration: none; color: white; font-size: 16px; padding: 10px 15px; }
+        .hero { text-align: center; padding: 50px 20px; background: #E74C3C; color: white; }
+        .search-box { display: flex; justify-content: center; margin: 20px; }
+        .search-box input { width: 60%; padding: 10px; border-radius: 5px; font-size: 16px; }
+        .search-box button { padding: 10px 15px; background: #C0392B; color: white; border: none; cursor: pointer; }
+        .news-section { max-width: 800px; margin: 40px auto; text-align: left; }
+        .news-card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ddd; }
+        img { width: 100%; max-width: 400px; }
+        .active {
+            background-color:rgb(235, 90, 12);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">Fake News Detector</a>
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}" class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">Home</a></li>
+            <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+            <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+            <li><a href="{% url 'predict' %}" class="detect {% if request.resolver_match.url_name == 'predict' %}active{% endif %}">Detect</a></li>
+            <li><a href="{% url 'review' %}" class="{% if request.resolver_match.url_name == 'review' %}active{% endif %}">Feedback</a></li>
+            <li><a href="{% url 'land' %}" class="{% if request.resolver_match.url_name == 'land' %}active{% endif %}">Logout</a></li>        
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Welcome to Fake News Detector</h1>
+        <p>Analyze and verify news headlines in seconds.</p>
+    </div>
+
+    <!-- Search Section -->
+   
+
+    <!-- Live News Section -->
+    <div class="news-section">
+        <h2>Latest News</h2>
+
+        {% for article in news_articles %}
+        <div class="news-card">
+            <h2>{{ article.title }}</h2>
+            {% if article.urlToImage %}
+                <img src="{{ article.urlToImage }}" alt="News Image">
+            {% endif %}
+            <p>{{ article.description }}</p>
+            <p><strong>Source:</strong> {{ article.source.name }}</p>
+            <a href="{{ article.url }}" target="_blank">Read more</a>
+        </div>
+        {% empty %}
+        <p>No news available at the moment.</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
