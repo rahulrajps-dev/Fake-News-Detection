@@ -14,7 +14,7 @@ from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.shortcuts import render
 from django.http import JsonResponse
-from tensorflow.keras.preprocessing.sequence import pad_sequences
+
 from .mlmodles import model, tokenizer, ps, stop_words
 from django.contrib.auth.models import User
 from django.contrib import messages
